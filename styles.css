@@ -61,8 +61,249 @@ table {
 
 /* GLOBAL STYLES (mobile first/small) */
 
+body {
+    font-family: 'Playfair Display', serif;
+    line-height: 1.5;
+    background-color: var(--linen);
+    color: var(--dark-charcoal);
+    padding: 0;
+    margin: 0 auto;
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+header {
+    background-color: var(--midnight-blue);
+    color: var(--soft-white);
+    text-align: center;
+    padding: 2rem 1rem;
+    width: 100%;
+}
+
+header img {
+    display: block;
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+header p {
+    font-style: italic;
+    font-size: 1rem;
+    padding-top: 0.5rem;
+}
+
+nav {
+    background-color: var(--champagne-gold);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    flex-wrap: wrap;
+    padding: 0.5rem 0;
+    gap: 1rem;
+}
+
+nav a {
+    text-decoration: none;
+    font-weight: bold;
+    color: var(--midnight-blue);
+    font-size: 1.5rem;
+}
+
+main {
+    padding: 2rem 1rem;
+    margin: 0 auto;
+}
+
+section {
+    border-bottom: 2px solid var(--champagne-gold);
+    padding-bottom: 1.5rem;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+    color: var(--midnight-blue);
+    margin-bottom: 0.5rem;
+    padding-top: 1rem;
+}
+
+.offering {
+    background-color: var(--olive-green);
+    color: var(--soft-white);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 4px var(--dark-charcoal);
+}
+
+#offerings h3 {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.offering ul {
+    list-style-type: disc;
+    margin: 0.5rem 0;
+    padding-left: 1.5rem;
+}
+
+#offerings p {
+    margin-bottom: 0.3rem;
+}
+
+#gallery {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+#gallery p {
+    padding: 1rem 0;
+}
+
+.gallery-item {
+    border: 1px solid var(--dark-charcoal);
+    border-radius: 1rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 4px var(--dark-charcoal);
+    background-color: var(--soft-white);
+    overflow: hidden;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+
+}
+
+.gallery-item p {
+    text-align: center;
+    font-style: italic;
+    color: var(--dark-charcoal);
+    padding-bottom: 0.5rem;
+}
+
+.view-gallery {
+    background: var(--olive-green);
+    border-radius: 10px;
+    color: var(--soft-white);
+    font-weight: bold;
+    text-align: center;
+}
+
+footer {
+    text-align: center;
+    background-color: var(--midnight-blue);
+    padding: 2rem 1rem;
+    width: 100%;
+}
+
+footer p {
+    color: var(--soft-white);
+}
+
+footer a{
+    text-decoration: none;
+    color: var(--champagne-gold);
+}
+
 /* MEDIA QUERY (medium) */
+
+@media screen and (min-width:600px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    h2 {
+        font-size: 1.75rem;
+    }
+
+    nav ul {
+        gap: 2rem;
+    }
+
+    #offerings {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    #offerings h2 {
+        grid-column: 1/-1;
+    }
+
+    .offering:nth-child(4) {
+        grid-column: 1/-1;
+    }
+
+    #gallery {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    #gallery h2, #gallery > p {
+        grid-column: 1/-1;
+    }
+
+    .view-gallery {
+        grid-column: 1/-1;
+    }
+
+}
 
 /* MEDIA QUERY (large) */
 
+@media screen and (min-width:900px) {
+    #welcome {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    #offerings {
+    max-width: 1000px;
+    margin: 0 auto;
+    gap: 2rem;
+    }
+
+    #gallery {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+}
+
 /* MEDIA QUERY (xl) */
+@media screen and (min-width:1200px) {
+    main, #welcome, #offerings, #gallery {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    #gallery {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+    
+  }
+
+    .view-gallery {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: 100%;
+  }
+}
